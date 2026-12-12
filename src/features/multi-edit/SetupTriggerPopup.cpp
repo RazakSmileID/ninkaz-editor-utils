@@ -544,13 +544,15 @@ class $modify(SetupPulsePopup) {
         ctx->addInput(m_fadeInInput, 45);
         ctx->addInput(m_holdInput, 46);
         ctx->addInput(m_fadeOutInput, 47);
-        ctx->addInput(m_idInput, 51);
-        ctx->addInput(m_colorIDInput, 50);
+        // PULSE FIX: Target ID (51) dan Color ID (50) sengaja TIDAK didaftarkan ke
+        // multi-edit, karena membuat nilainya kembali ke 1 setiap popup dibuka ulang.
+        // ctx->addInput(m_idInput, 51);
+        // ctx->addInput(m_colorIDInput, 50);
 
         ctx->addInputBG(m_mainLayer->getChildByType<CCScale9Sprite*>(1), 45);
         ctx->addInputBG(m_mainLayer->getChildByType<CCScale9Sprite*>(2), 46);
         ctx->addInputBG(m_mainLayer->getChildByType<CCScale9Sprite*>(3), 47);
-        ctx->addInputBG(m_mainLayer->getChildByType<CCScale9Sprite*>(10), 50);
+        // ctx->addInputBG(m_mainLayer->getChildByType<CCScale9Sprite*>(10), 50);
 
         nk::fixCCScale9Sprite(m_mainLayer->getChildByType<CCScale9Sprite*>(1));
         nk::fixCCScale9Sprite(m_mainLayer->getChildByType<CCScale9Sprite*>(2));
@@ -577,9 +579,9 @@ class $modify(SetupPulsePopup) {
         ctx->addExtraNode(m_mainLayer->getChildByType<CCLabelBMFont*>(16), 46);
         ctx->addExtraNode(m_mainLayer->getChildByType<CCLabelBMFont*>(17), 47);
 
-        ctx->addButton(m_buttonMenu->getChildByType<CCMenuItemSpriteExtra*>(13), 50);
-        ctx->addButton(m_buttonMenu->getChildByType<CCMenuItemSpriteExtra*>(14), 50);
-        ctx->addButton(m_buttonMenu->getChildByType<CCMenuItemSpriteExtra*>(15), 50);
+        // ctx->addButton(m_buttonMenu->getChildByType<CCMenuItemSpriteExtra*>(13), 50);
+        // ctx->addButton(m_buttonMenu->getChildByType<CCMenuItemSpriteExtra*>(14), 50);
+        // ctx->addButton(m_buttonMenu->getChildByType<CCMenuItemSpriteExtra*>(15), 50);
 
         ctx->setupMixed();
 
@@ -587,10 +589,9 @@ class $modify(SetupPulsePopup) {
     }
 
     void onSelectTargetMode(CCObject* sender) {
+        // PULSE FIX: panggilan onMixedInputApplied(51, 0) menulis ulang Target ID
+        // dari kolom input yang belum terisi, jadi dihapus.
         SetupPulsePopup::onSelectTargetMode(sender);
-
-        auto ctx = getMultiEditContext(this);
-        ctx->onMixedInputApplied(51, 0);
     }
 
     void onSelectPulseMode(CCObject* sender) {
