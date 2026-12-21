@@ -145,9 +145,14 @@ class $modify(SetGroupIDLayer) {
         }
     };
 
+    // ANDROID FIX: hook onAddGroup di Android menimpa awal fungsi tetangganya
+    // (removeGroupID) sehingga game crash saat tombol hapus grup (-) ditekan.
+    // Karena itu hook ini dimatikan di Android.
+#ifndef GEODE_IS_ANDROID
     static void onModify(auto& self) {
         (void)self.setHookPriority("SetGroupIDLayer::onAddGroup", Priority::VeryLatePre);
     }
+#endif
 
     $override
     bool init(GameObject* obj, CCArray* objs) {
@@ -175,6 +180,7 @@ class $modify(SetGroupIDLayer) {
         return true;
     }
 
+#ifndef GEODE_IS_ANDROID
     $override
     void onAddGroup(CCObject* sender) {
         if (m_fields->groupIDs.empty()) {
@@ -198,6 +204,7 @@ class $modify(SetGroupIDLayer) {
 
         this->updateGroupIDButtons();
     }
+#endif
 
     $override
     void textChanged(CCTextInputNode* node) {
